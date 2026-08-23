@@ -6,7 +6,7 @@
     <title>Yeonjoon Jung</title>
     <meta
       name="description"
-      content="Yeonjoon Jung — Machine Learning PhD student in the School of Computer Science at Georgia Institute of Technology since August 2026."
+      content="Yeonjoon Jung — First-year Machine Learning PhD student at Georgia Tech interested in efficient inference and training for LLMs, image/video diffusion models, and VLA/WAM models."
     />
     <style>
       :root {
@@ -106,8 +106,8 @@
 
       .hero {
         display: grid;
-        grid-template-columns: minmax(0, 1.1fr) minmax(320px, 0.9fr);
-        gap: 48px;
+        grid-template-columns: minmax(0, 1fr) minmax(240px, 300px);
+        gap: 36px;
         align-items: center;
         padding: 10px 0 56px;
       }
@@ -119,22 +119,15 @@
         letter-spacing: -0.06em;
       }
 
-      .hero-role {
-        margin: 18px 0 0;
-        font-size: clamp(1.1rem, 2vw, 1.55rem);
-        color: var(--muted);
-        letter-spacing: -0.02em;
-      }
-
       .intro {
         margin-top: 28px;
-        max-width: 700px;
+        max-width: 760px;
       }
 
       .intro p {
         margin: 0 0 16px;
         color: var(--muted);
-        font-size: 1.04rem;
+        font-size: 1.14rem;
       }
 
       .intro strong {
@@ -156,18 +149,11 @@
         min-height: 46px;
         padding: 0 18px;
         border-radius: 999px;
-        border: 1px solid transparent;
-        background: var(--text);
-        color: #fff;
-        box-shadow: 0 10px 30px rgba(29, 29, 31, 0.12);
-        transition: transform 180ms ease, background-color 180ms ease, color 180ms ease;
-      }
-
-      .button.secondary {
+        border: 1px solid var(--line);
         background: rgba(255, 255, 255, 0.78);
-        border-color: var(--line);
         color: var(--text);
         box-shadow: none;
+        transition: transform 180ms ease, background-color 180ms ease, color 180ms ease;
       }
 
       .button:hover {
@@ -175,7 +161,10 @@
       }
 
       .portrait {
-        padding: 22px;
+        width: 100%;
+        max-width: 300px;
+        justify-self: end;
+        padding: 14px;
         border-radius: var(--radius-xl);
         background: linear-gradient(180deg, rgba(255, 255, 255, 0.95), rgba(240, 243, 246, 0.96));
         border: 1px solid rgba(255, 255, 255, 0.9);
@@ -314,7 +303,8 @@
         }
 
         .portrait {
-          max-width: 560px;
+          max-width: 280px;
+          justify-self: start;
         }
 
         .grid {
@@ -374,39 +364,22 @@
       <section class="hero" id="about">
         <div>
           <h1>Yeonjoon Jung</h1>
-          <p class="hero-role">Machine Learning PhD Student at Georgia Institute of Technology · School of Computer Science (SCS) · Since 08/2026</p>
 
           <div class="intro">
             <p>
-              Hi, my name is <strong>Yeonjoon Jung</strong>, and I am a
-              <strong>Machine Learning PhD student</strong> at the
-              <strong>Georgia Institute of Technology</strong>, allocated to the
-              <strong>School of Computer Science (SCS)</strong>.
-            </p>
-            <p>
-              I studied <strong>Convergence IT Engineering</strong> &
-              <strong>Computer Science and Engineering</strong> at <strong>POSTECH</strong>.
-            </p>
-            <p>
-              I am currently taking a leave of absence to complete my mandatory alternative military service
-              as an <strong>ML Researcher/Engineer</strong> at <strong>SqueezeBits</strong>, where I focus on
-              <strong>optimizing and accelerating AI models</strong>.
-            </p>
-            <p>
-              My recent research interests span <strong>Efficient AI</strong>, including
-              <strong>quantization</strong>, <strong>inference optimization</strong>, and
-              <strong>parameter-efficient fine-tuning (PEFT)</strong>, with applications to
-              <strong>large language models (LLMs)</strong> and <strong>diffusion models</strong>.
-            </p>
-            <p>
-              I am always open to collaborations and new research opportunities.
-              Feel free to <a href="mailto:yeonjoon.jung@gatech.edu">contact me</a>.
+              I am a <strong>first-year Machine Learning PhD student</strong> at
+              <strong>Georgia Tech</strong>. My research centers on
+              <strong>Efficient AI</strong>, with a focus on
+              <strong>inference and training optimization</strong> for
+              <strong>LLMs</strong>,
+              <strong>image/video diffusion models</strong>, and
+              <strong>VLA/WAM models</strong>.
             </p>
           </div>
 
           <div class="actions">
             <a class="button" href="mailto:yeonjoon.jung@gatech.edu">Email</a>
-            <a class="button secondary" href="https://www.linkedin.com/in/yeonjoon-jung/" target="_blank" rel="noreferrer">LinkedIn</a>
+            <a class="button" href="https://www.linkedin.com/in/yeonjoon-jung/" target="_blank" rel="noreferrer">LinkedIn</a>
           </div>
         </div>
 
@@ -591,8 +564,8 @@
         <div class="grid">
           <article class="card">
             <h3>Georgia Institute of Technology</h3>
-            <p class="meta">Machine Learning PhD student · 08/2026 - Present</p>
-            <p class="body-text">School of Computer Science (SCS)</p>
+            <p class="meta">08/2026 - Present</p>
+            <p class="body-text">PhD in Machine Learning · School of Computer Science (SCS)</p>
           </article>
 
           <article class="card">
