@@ -11,15 +11,12 @@
     <style>
       :root {
         --bg: #f5f5f7;
-        --surface: rgba(255, 255, 255, 0.88);
-        --card: #ffffff;
         --text: #1d1d1f;
         --muted: #6e6e73;
-        --line: rgba(15, 23, 42, 0.08);
+        --line: rgba(15, 23, 42, 0.12);
         --accent: #0066cc;
-        --shadow: 0 24px 60px rgba(15, 23, 42, 0.08);
-        --radius-xl: 32px;
-        --radius-lg: 24px;
+        --highlight: #e0efff;
+        --spotlight: #d24f62;
       }
 
       * {
@@ -27,274 +24,199 @@
       }
 
       html {
-        scroll-behavior: smooth;
-        scroll-padding-top: 4rem;
+        scroll-padding-top: 2rem;
+      }
+
+      @media (prefers-reduced-motion: no-preference) {
+        html {
+          scroll-behavior: smooth;
+        }
       }
 
       body {
         margin: 0;
-        min-width: 320px;
+        border-top: 4px solid var(--accent);
         font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
         color: var(--text);
-        background:
-          radial-gradient(circle at top left, rgba(255, 255, 255, 0.95), transparent 28%),
-          linear-gradient(180deg, #fbfbfd 0%, var(--bg) 48%, #eef2f5 100%);
-        line-height: 1.65;
+        background: linear-gradient(#fbfbfd, var(--bg));
+        font-size: 1.0625rem;
+        line-height: 1.6;
       }
 
-      a {
+      h1, h2, h3, p, ul, ol {
+        margin: 0;
+      }
+
+      a, summary {
         color: var(--accent);
         text-decoration: none;
+        text-underline-offset: 0.2em;
       }
 
-      img {
-        display: block;
-        max-width: 100%;
+      a:hover, summary:hover {
+        text-decoration: underline;
       }
 
-      .topbar {
-        position: sticky;
-        top: 0;
-        z-index: 20;
-        backdrop-filter: blur(18px);
-        background: rgba(245, 245, 247, 0.78);
-        border-bottom: 1px solid rgba(15, 23, 42, 0.06);
+      :focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 4px;
       }
 
-      .topbar-inner,
       .page {
-        width: min(1120px, calc(100% - 40px));
+        display: grid;
+        grid-template-columns: 260px minmax(0, 1fr);
+        gap: clamp(40px, 6vw, 80px);
+        max-width: 1140px;
+        width: calc(100% - 80px);
         margin: 0 auto;
+        padding: 72px 0 96px;
       }
 
-      .topbar-inner {
-        display: flex;
-        justify-content: space-between;
+      .profile {
+        align-self: start;
+        text-align: center;
+        font-size: 1rem;
+      }
+
+      @media (min-width: 901px) and (min-height: 560px) {
+        .profile {
+          position: sticky;
+          top: 48px;
+        }
+      }
+
+      .portrait {
+        display: block;
+        width: 150px;
+        height: auto;
+        aspect-ratio: 9 / 10;
+        margin: 0 auto 18px;
+        object-fit: cover;
+        object-position: center top;
+        border-radius: 12px;
+        box-shadow: 0 3px 16px rgba(15, 23, 42, 0.09);
+      }
+
+      h1 {
+        font-size: 1.875rem;
+        letter-spacing: -0.04em;
+        line-height: 1.2;
+        margin-bottom: 10px;
+      }
+
+      h1 a {
+        color: inherit;
+      }
+
+      .affiliation {
+        font-weight: 500;
+      }
+
+      .contacts {
+        display: grid;
+        justify-items: center;
+        gap: 8px;
+        margin: 16px 0 20px;
+        font-size: 0.9375rem;
+      }
+
+      .contacts a {
+        display: inline-flex;
         align-items: center;
-        gap: 20px;
-        padding: 18px 0;
+        gap: 7px;
+        min-height: 28px;
       }
 
-      .brand {
-        color: var(--text);
-        font-size: 0.95rem;
-        font-weight: 700;
-        letter-spacing: -0.02em;
-        white-space: nowrap;
+      .contacts .email {
+        color: var(--muted);
       }
 
       .nav {
         display: flex;
         flex-wrap: wrap;
-        justify-content: flex-end;
-        gap: 14px;
+        justify-content: center;
+        gap: 4px 16px;
+        padding-top: 14px;
+        border-top: 1px solid var(--line);
+        font-size: 0.875rem;
+        font-weight: 500;
       }
 
       .nav a {
         color: var(--muted);
-        font-size: 0.92rem;
+        padding: 4px 0;
       }
 
-      .nav a:hover,
-      .brand:hover,
-      .button:hover {
-        color: var(--text);
-      }
-
-      .page {
-        padding: 48px 0 88px;
-      }
-
-      .hero {
-        display: grid;
-        grid-template-columns: minmax(0, 1fr) minmax(240px, 300px);
-        gap: 36px;
-        align-items: center;
-        padding: 10px 0 56px;
-      }
-
-      .hero h1 {
-        margin: 0;
-        font-size: clamp(3.2rem, 8vw, 6rem);
-        line-height: 0.94;
-        letter-spacing: -0.06em;
+      .nav a:hover, .contacts a:hover {
+        color: var(--accent);
       }
 
       .intro {
-        margin-top: 28px;
-        max-width: 760px;
+        font-size: 1.125rem;
+        line-height: 1.65;
+        scroll-margin-top: 44px;
       }
 
-      .intro p {
-        margin: 0 0 16px;
-        color: var(--muted);
-        font-size: 1.14rem;
+      .intro p + p {
+        margin-top: 16px;
       }
 
       .intro strong {
-        color: var(--text);
-        font-weight: 650;
-      }
-
-      .actions {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 12px;
-        margin-top: 28px;
-      }
-
-      .button {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        min-height: 46px;
-        padding: 0 18px;
-        border-radius: 999px;
-        border: 1px solid var(--line);
-        background: rgba(255, 255, 255, 0.78);
-        color: var(--text);
-        box-shadow: none;
-        transition: transform 180ms ease, background-color 180ms ease, color 180ms ease;
-      }
-
-      .button:hover {
-        transform: translateY(-1px);
-      }
-
-      .portrait {
-        width: 100%;
-        max-width: 300px;
-        justify-self: end;
-        padding: 14px;
-        border-radius: var(--radius-xl);
-        background: linear-gradient(180deg, rgba(255, 255, 255, 0.95), rgba(240, 243, 246, 0.96));
-        border: 1px solid rgba(255, 255, 255, 0.9);
-        box-shadow: var(--shadow);
-      }
-
-      .portrait img {
-        width: 100%;
-        aspect-ratio: 5 / 6.35;
-        object-fit: cover;
-        border-radius: var(--radius-lg);
+        font-weight: 600;
+        white-space: nowrap;
       }
 
       .section {
-        margin-top: 18px;
-        padding-top: 18px;
+        margin-top: 44px;
       }
 
-      .section-head {
+      h2 {
+        padding-bottom: 9px;
         margin-bottom: 18px;
+        border-bottom: 1px solid var(--line);
+        font-size: 1.75rem;
+        line-height: 1.25;
+        letter-spacing: -0.035em;
       }
 
-      .section-label {
-        display: inline-block;
-        font-size: 0.78rem;
-        font-weight: 700;
-        letter-spacing: 0.16em;
-        text-transform: uppercase;
-        color: var(--muted);
-      }
-
-      .section h2 {
-        margin: 8px 0 0;
-        font-size: clamp(1.9rem, 4vw, 3rem);
-        line-height: 1.08;
-        letter-spacing: -0.04em;
-      }
-
-      .panel {
-        padding: 30px;
-        border-radius: var(--radius-xl);
-        background: var(--surface);
-        border: 1px solid rgba(255, 255, 255, 0.9);
-        box-shadow: var(--shadow);
-      }
-
-      .news-list {
-        list-style: none;
-        margin: 0;
-        padding: 0;
-      }
-
-      .news-item {
-        display: grid;
-        grid-template-columns: 96px 1fr;
-        gap: 20px;
-        padding: 16px 0;
-        border-top: 1px solid var(--line);
-      }
-
-      .news-item:first-child {
-        padding-top: 0;
-        border-top: none;
-      }
-
-      .news-item:last-child {
-        padding-bottom: 0;
-      }
-
-      .news-date {
-        color: var(--muted);
+      h3 {
+        font-size: 1.125rem;
         font-weight: 600;
-      }
-
-      .news-text {
-        color: var(--muted);
-      }
-
-      .spotlight {
-        color: #d24f62;
-        font-weight: 650;
-      }
-
-      .news-archive {
-        margin-top: 16px;
-        border-top: 1px solid var(--line);
-      }
-
-      .news-archive summary {
-        padding-top: 16px;
-        text-align: center;
-        color: var(--accent);
-        font-weight: 600;
-        cursor: pointer;
-      }
-
-      .news-archive[open] summary {
-        margin-bottom: 16px;
-      }
-
-      .news-archive[open] .show-all,
-      .news-archive:not([open]) .show-less {
-        display: none;
-      }
-
-      .grid {
-        display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 18px;
-      }
-
-      #papers .grid {
-        grid-auto-rows: 1fr;
-      }
-
-      #papers .card {
-        display: flex;
-        flex-direction: column;
-      }
-
-      #papers .links {
-        margin-top: auto;
-        padding-top: 16px;
+        line-height: 1.4;
+        letter-spacing: -0.012em;
+        text-wrap: balance;
       }
 
       .contribution-note {
-        margin: 8px 0 0;
-        font-size: 0.85rem;
+        margin: -6px 0 18px;
         color: var(--muted);
+        font-size: 0.875rem;
+      }
+
+      .papers {
+        padding-left: 1.6em;
+      }
+
+      .papers li {
+        padding-left: 5px;
+      }
+
+      .papers li::marker {
+        color: var(--muted);
+        font-variant-numeric: tabular-nums;
+      }
+
+      .papers li + li {
+        margin-top: 26px;
+      }
+
+      .meta, .body-text {
+        font-size: 1rem;
+        line-height: 1.55;
+      }
+
+      .papers .meta {
+        margin-top: 5px;
       }
 
       .meta sup {
@@ -302,298 +224,310 @@
         font-weight: 600;
       }
 
-      .card {
-        height: 100%;
-        padding: 24px;
-        border-radius: var(--radius-lg);
-        background: var(--card);
-        border: 1px solid var(--line);
-      }
-
-      .card h3 {
-        margin: 0 0 12px;
-        font-size: 1.35rem;
-        line-height: 1.28;
-        letter-spacing: -0.03em;
-      }
-
-      .meta,
-      .body-text {
-        margin: 0;
-        color: var(--muted);
-      }
-
-      .meta + .meta,
-      .body-text + .body-text {
-        margin-top: 6px;
-      }
-
       .me {
         color: var(--text);
         font-weight: 650;
         padding: 0.08em 0.25em;
         border-radius: 4px;
-        background: #e0efff;
+        background: var(--highlight);
         white-space: nowrap;
       }
 
-      .links {
+      .spotlight {
+        color: var(--spotlight);
+        font-weight: 650;
+      }
+
+      .venue {
         display: flex;
         flex-wrap: wrap;
+        align-items: baseline;
+        gap: 0 16px;
+        color: var(--muted);
+      }
+
+      .links {
+        display: inline-flex;
         gap: 12px;
-        margin-top: 16px;
+        font-size: 0.9375rem;
+        font-weight: 500;
       }
 
-      .links a {
-        font-weight: 600;
+      #blogs article + article, #education article + article {
+        margin-top: 20px;
       }
 
-      @media (max-width: 960px) {
-        .hero {
-          grid-template-columns: 1fr;
-          gap: 28px;
+      .body-text {
+        margin-top: 3px;
+        color: var(--muted);
+      }
+
+      .body-text a {
+        margin-left: 0.5em;
+      }
+
+      #education article {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        align-items: baseline;
+        column-gap: 16px;
+      }
+
+      #education .body-text {
+        grid-column: 1 / -1;
+      }
+
+      #education .meta, .news-date {
+        color: var(--muted);
+        font-size: 0.9375rem;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .news-list {
+        list-style: none;
+        padding: 0;
+      }
+
+      .news-item {
+        display: grid;
+        grid-template-columns: 5rem 1fr;
+        align-items: baseline;
+        gap: 12px;
+        font-size: 1rem;
+      }
+
+      .news-item + .news-item {
+        margin-top: 12px;
+      }
+
+      .news-archive summary {
+        width: fit-content;
+        margin: 14px 0;
+        padding: 6px 0;
+        cursor: pointer;
+        font-size: 1rem;
+        font-weight: 500;
+      }
+
+      .news-archive[open] .show-all,
+      .news-archive:not([open]) .show-less {
+        display: none;
+      }
+
+      @media (max-width: 900px) {
+        .page {
+          max-width: 720px;
+          width: calc(100% - 40px);
+          grid-template-columns: minmax(0, 1fr);
+          gap: 32px;
+          padding: 32px 0 56px;
         }
 
         .portrait {
-          max-width: 280px;
-          justify-self: start;
+          width: 130px;
+          margin-bottom: 14px;
         }
 
-        .grid {
-          grid-template-columns: 1fr;
-        }
-      }
-
-      @media (max-width: 720px) {
-        html {
-          scroll-padding-top: 7rem;
+        h1 {
+          font-size: 1.75rem;
         }
 
-        .topbar-inner {
-          align-items: flex-start;
-          flex-direction: column;
+        .contacts {
+          margin: 10px 0 14px;
+          gap: 4px;
         }
 
         .nav {
-          justify-content: flex-start;
+          padding-top: 10px;
+          gap: 4px 20px;
         }
 
-        .page,
-        .topbar-inner {
-          width: min(100% - 28px, 1120px);
+        .intro {
+          font-size: 1.0625rem;
         }
 
-        .page {
-          padding-top: 32px;
+        .section {
+          margin-top: 36px;
         }
 
-        .panel {
-          padding: 22px;
+        h2 {
+          font-size: 1.625rem;
         }
+      }
 
-        .news-item {
+      @media (max-width: 600px) {
+        #education article, .news-item {
           grid-template-columns: 1fr;
-          gap: 8px;
+          gap: 2px;
         }
 
-        .button {
-          width: 100%;
+        .papers {
+          padding-left: 1.25em;
+        }
+
+        .papers li {
+          padding-left: 2px;
+        }
+
+        .venue {
+          flex-direction: column;
+          gap: 4px;
         }
       }
     </style>
   </head>
-  <body>
-    <header class="topbar">
-      <div class="topbar-inner">
-        <a class="brand" href="#top">Yeonjoon Jung</a>
-        <nav class="nav">
-          <a href="#about">About</a>
+  <body id="top">
+    <div class="page">
+      <header class="profile">
+        <img class="portrait" src="profile.jpeg" width="413" height="531" alt="Portrait of Yeonjoon Jung" />
+        <h1><a href="#about">Yeonjoon Jung</a></h1>
+        <p>Machine Learning Ph.D. Student</p>
+        <a class="affiliation" href="#education">Georgia Tech</a>
+        <div class="contacts">
+          <a class="email" href="mailto:yeonjoon.jung@gatech.edu">yeonjoon.jung@gatech.edu</a>
+          <a href="https://www.linkedin.com/in/yeonjoon-jung/" target="_blank" rel="noreferrer">
+            <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="currentColor">
+              <rect width="24" height="24" rx="3" />
+              <circle cx="5.75" cy="6.1" r="1.9" fill="white" />
+              <path fill="white" d="M4 9h3.5v11H4zm6 0h3.3v1.5c.6-1 1.7-1.8 3.5-1.8 3.3 0 4.2 2 4.2 5V20h-3.5v-5.6c0-1.6-.3-2.7-1.9-2.7-1.8 0-2.1 1.4-2.1 2.8V20H10z" />
+            </svg>
+            LinkedIn
+          </a>
+        </div>
+        <nav class="nav" aria-label="Sections">
           <a href="#papers">Papers</a>
           <a href="#blogs">Blogs</a>
           <a href="#education">Education</a>
           <a href="#news">News</a>
         </nav>
-      </div>
-    </header>
+      </header>
 
-    <main class="page" id="top">
-      <section class="hero" id="about">
-        <div>
-          <h1>Yeonjoon Jung</h1>
+      <main>
+        <section class="intro" id="about" aria-label="About">
+          <p>Hi, I’m Yeonjoon.</p>
+          <p>I am a first-year Machine Learning Ph.D. student at <a href="#education">Georgia Tech</a>.</p>
+          <p>
+            My research centers on <strong>Efficient AI</strong>, with a focus on inference and training optimization
+            for LLMs, image/video diffusion models, and VLA/WAM models.
+          </p>
+        </section>
 
-          <div class="intro">
-            <p>
-              I am a <strong>first-year Machine Learning Ph.D. student</strong> at
-              <strong>Georgia Tech</strong>. My research centers on
-              <strong>Efficient AI</strong>, with a focus on
-              <strong>inference and training optimization</strong> for
-              <strong>LLMs</strong>,
-              <strong>image/video diffusion models</strong>, and
-              <strong>VLA/WAM models</strong>.
-            </p>
-          </div>
-
-          <div class="actions">
-            <a class="button" href="mailto:yeonjoon.jung@gatech.edu">Email</a>
-            <a class="button" href="https://www.linkedin.com/in/yeonjoon-jung/" target="_blank" rel="noreferrer">LinkedIn</a>
-          </div>
-        </div>
-
-        <div class="portrait">
-          <img src="profile.jpeg" alt="Portrait of Yeonjoon Jung" />
-        </div>
-      </section>
-
-      <section class="section" id="papers">
-        <div class="section-head">
-          <span class="section-label">Research</span>
+        <section class="section" id="papers">
           <h2>Papers</h2>
           <p class="contribution-note">* indicates equal contribution.</p>
-        </div>
-        <div class="grid">
-          <article class="card">
-            <h3>TriAD: A Tri-Mode Autoregressive-Diffusion Language Model</h3>
-            <p class="meta">Yong Liu<sup title="Equal contribution">*</sup>, <mark class="me">Yeonjoon Jung<sup title="Equal contribution">*</sup></mark>, Xiaoyou Wu, Yuxuan Lou, Scott Hoang, Ajay Jaiswal, Faith Ilhan, Han-byul Kim, Lauren Hannah, Richa Dixit, Minsik Cho, Cho-Jui Hsieh, Yingyan Celine Lin</p>
-            <p class="meta">arXiv preprint · 2026</p>
-            <div class="links">
-              <a href="https://arxiv.org/abs/2612.29567" target="_blank" rel="noreferrer">arXiv</a>
-            </div>
-          </article>
+          <ol class="papers">
+            <li>
+              <article>
+                <h3><a href="https://arxiv.org/abs/2612.29567" target="_blank" rel="noreferrer">TriAD: A Tri-Mode Autoregressive-Diffusion Language Model</a></h3>
+                <p class="meta">Yong Liu<sup title="Equal contribution">*</sup>, <mark class="me">Yeonjoon Jung<sup title="Equal contribution">*</sup></mark>, Xiaoyou Wu, Yuxuan Lou, Scott Hoang, Ajay Jaiswal, Faith Ilhan, Han-byul Kim, Lauren Hannah, Richa Dixit, Minsik Cho, Cho-Jui Hsieh, Yingyan Celine Lin</p>
+                <div class="venue">
+                  <p class="meta">arXiv preprint · 2026</p>
+                  <div class="links">
+                    <a href="https://arxiv.org/abs/2612.29567" target="_blank" rel="noreferrer">arXiv</a>
+                  </div>
+                </div>
+              </article>
+            </li>
 
-          <article class="card">
-            <h3>GraLoRA: Granular Low-Rank Adaptation for Parameter-Efficient Fine-Tuning</h3>
-            <p class="meta"><mark class="me">Yeonjoon Jung</mark>, Daehyun Ahn, Hyungjun Kim, Taesu Kim, Eunhyeok Park</p>
-            <p class="meta">Neural Information Processing Systems (NeurIPS) 2025 · <strong class="spotlight">Spotlight</strong></p>
-            <div class="links">
-              <a href="https://arxiv.org/abs/2505.20355" target="_blank" rel="noreferrer">arXiv</a>
-              <a href="https://github.com/SqueezeBits/GraLoRA" target="_blank" rel="noreferrer">GitHub</a>
-            </div>
-          </article>
+            <li>
+              <article>
+                <h3><a href="https://arxiv.org/abs/2505.20355" target="_blank" rel="noreferrer">GraLoRA: Granular Low-Rank Adaptation for Parameter-Efficient Fine-Tuning</a></h3>
+                <p class="meta"><mark class="me">Yeonjoon Jung</mark>, Daehyun Ahn, Hyungjun Kim, Taesu Kim, Eunhyeok Park</p>
+                <div class="venue">
+                  <p class="meta">Neural Information Processing Systems (NeurIPS) 2025 · <strong class="spotlight">Spotlight</strong></p>
+                  <div class="links">
+                    <a href="https://arxiv.org/abs/2505.20355" target="_blank" rel="noreferrer">arXiv</a>
+                    <a href="https://github.com/SqueezeBits/GraLoRA" target="_blank" rel="noreferrer">GitHub</a>
+                  </div>
+                </div>
+              </article>
+            </li>
 
-          <article class="card">
-            <h3>Triplet edge attention for algorithmic reasoning</h3>
-            <p class="meta"><mark class="me">Yeonjoon Jung</mark>, Sungsoo Ahn</p>
-            <p class="meta">Learning on Graph Conference (LoG), 2023 · Extended abstract</p>
-            <div class="links">
-              <a href="https://arxiv.org/abs/2312.05611" target="_blank" rel="noreferrer">arXiv</a>
-            </div>
-          </article>
-        </div>
-      </section>
+            <li>
+              <article>
+                <h3><a href="https://arxiv.org/abs/2312.05611" target="_blank" rel="noreferrer">Triplet edge attention for algorithmic reasoning</a></h3>
+                <p class="meta"><mark class="me">Yeonjoon Jung</mark>, Sungsoo Ahn</p>
+                <div class="venue">
+                  <p class="meta">Learning on Graph Conference (LoG), 2023 · Extended abstract</p>
+                  <div class="links">
+                    <a href="https://arxiv.org/abs/2312.05611" target="_blank" rel="noreferrer">arXiv</a>
+                  </div>
+                </div>
+              </article>
+            </li>
+          </ol>
+        </section>
 
-      <section class="section" id="blogs">
-        <div class="section-head">
-          <span class="section-label">Writing</span>
+        <section class="section" id="blogs">
           <h2>Blogs</h2>
-        </div>
-        <div class="grid">
-          <article class="card">
-            <h3>Reliable &amp; Scalable Synthetic Data for Physical AI (Part 2)</h3>
+          <article>
+            <h3><a href="https://blog.squeezebits.com/reliable-synthetic-data-physical-ai-production" target="_blank" rel="noreferrer">Reliable &amp; Scalable Synthetic Data for Physical AI (Part 2)</a></h3>
             <p class="body-text">On scaling synthetic data generation for Physical AI.</p>
-            <div class="links">
-              <a href="https://blog.squeezebits.com/reliable-synthetic-data-physical-ai-production" target="_blank" rel="noreferrer">Read</a>
-            </div>
           </article>
 
-          <article class="card">
-            <h3>Reliable &amp; Scalable Synthetic Data for Physical AI (Part 1)</h3>
+          <article>
+            <h3><a href="https://blog.squeezebits.com/reliable-synthetic-data-physical-ai" target="_blank" rel="noreferrer">Reliable &amp; Scalable Synthetic Data for Physical AI (Part 1)</a></h3>
             <p class="body-text">On building reliable synthetic data pipelines for Physical AI.</p>
-            <div class="links">
-              <a href="https://blog.squeezebits.com/reliable-synthetic-data-physical-ai" target="_blank" rel="noreferrer">Read</a>
-            </div>
           </article>
 
-          <article class="card">
-            <h3>Winning both speed and quality: How Yetter deals with diffusion models</h3>
+          <article>
+            <h3><a href="https://blog.squeezebits.com/77516" target="_blank" rel="noreferrer">Winning both speed and quality: How Yetter deals with diffusion models</a></h3>
             <p class="body-text">Introducing an efficient pipeline for diffusion model inference.</p>
-            <div class="links">
-              <a href="https://blog.squeezebits.com/77516" target="_blank" rel="noreferrer">Read</a>
-            </div>
           </article>
 
-          <article class="card">
-            <h3>GraLoRA: Boosting Fine-Tuning Accuracy Without Extra Cost</h3>
+          <article>
+            <h3><a href="https://blog.squeezebits.com/gralora-boosting-fine-tuning-accuracy" target="_blank" rel="noreferrer">GraLoRA: Boosting Fine-Tuning Accuracy Without Extra Cost</a></h3>
             <p class="body-text">Introducing GraLoRA, a novel LoRA fine-tuning method.</p>
-            <div class="links">
-              <a href="https://blog.squeezebits.com/gralora-boosting-fine-tuning-accuracy" target="_blank" rel="noreferrer">Read</a>
-            </div>
           </article>
 
-          <article class="card">
-            <h3>[vLLM vs TensorRT-LLM] #13. Vision Language Models</h3>
+          <article>
+            <h3><a href="https://blog.squeezebits.com/vllm-vs-tensorrtllm-13-visionlanguage-models-40761" target="_blank" rel="noreferrer">[vLLM vs TensorRT-LLM] #13. Vision Language Models</a></h3>
             <p class="body-text">Exploring Vision Language Model serving.</p>
-            <div class="links">
-              <a href="https://blog.squeezebits.com/vllm-vs-tensorrtllm-13-visionlanguage-models-40761" target="_blank" rel="noreferrer">Read</a>
-            </div>
           </article>
 
-          <article class="card">
-            <h3>[vLLM vs TensorRT-LLM] #12. Automatic Prefix Caching</h3>
+          <article>
+            <h3><a href="https://blog.squeezebits.com/vllm-vs-tensorrtllm-12-automatic-prefix-caching-38189" target="_blank" rel="noreferrer">[vLLM vs TensorRT-LLM] #12. Automatic Prefix Caching</a></h3>
             <p class="body-text">The effectiveness of prefix caching in LLM serving.</p>
-            <div class="links">
-              <a href="https://blog.squeezebits.com/vllm-vs-tensorrtllm-12-automatic-prefix-caching-38189" target="_blank" rel="noreferrer">Read</a>
-            </div>
           </article>
 
-          <article class="card">
-            <h3>[vLLM vs TensorRT-LLM] #11. Speculative Decoding</h3>
+          <article>
+            <h3><a href="https://blog.squeezebits.com/vllm-vs-tensorrtllm-11-speculative-decoding-37301" target="_blank" rel="noreferrer">[vLLM vs TensorRT-LLM] #11. Speculative Decoding</a></h3>
             <p class="body-text">Understanding speculative decoding in LLM serving.</p>
-            <div class="links">
-              <a href="https://blog.squeezebits.com/vllm-vs-tensorrtllm-11-speculative-decoding-37301" target="_blank" rel="noreferrer">Read</a>
-            </div>
           </article>
 
-          <article class="card">
-            <h3>[vLLM vs TensorRT-LLM] #2. Towards Optimal Batching for LLM Serving</h3>
-            <p class="body-text">Analyzing batching in LLM serving.</p>
-            <div class="links">
-              <a href="https://blog.squeezebits.com/vllm-vs-tensorrtllm-2-towards-optimal-batching-for-llm-serving-31349" target="_blank" rel="noreferrer">Read</a>
-              <a href="https://medium.com/squeezebits-team-blog/vllm-vs-tensorrt-llm-2-towards-optimal-batching-for-llm-serving-490b1735c140" target="_blank" rel="noreferrer">Medium</a>
-            </div>
+          <article>
+            <h3><a href="https://blog.squeezebits.com/vllm-vs-tensorrtllm-2-towards-optimal-batching-for-llm-serving-31349" target="_blank" rel="noreferrer">[vLLM vs TensorRT-LLM] #2. Towards Optimal Batching for LLM Serving</a></h3>
+            <p class="body-text">Analyzing batching in LLM serving. <a href="https://medium.com/squeezebits-team-blog/vllm-vs-tensorrt-llm-2-towards-optimal-batching-for-llm-serving-490b1735c140" target="_blank" rel="noreferrer">Medium</a></p>
           </article>
 
-          <article class="card">
-            <h3>[vLLM vs TensorRT-LLM] #1. An Overall Evaluation</h3>
-            <p class="body-text">Evaluating LLM serving with key metrics.</p>
-            <div class="links">
-              <a href="https://blog.squeezebits.com/vllm-vs-tensorrtllm-1-an-overall-evaluation-30703" target="_blank" rel="noreferrer">Read</a>
-              <a href="https://medium.com/squeezebits-team-blog/vllm-vs-tensorrt-llm-1-an-overall-evaluation-88f281bf01c7" target="_blank" rel="noreferrer">Medium</a>
-            </div>
+          <article>
+            <h3><a href="https://blog.squeezebits.com/vllm-vs-tensorrtllm-1-an-overall-evaluation-30703" target="_blank" rel="noreferrer">[vLLM vs TensorRT-LLM] #1. An Overall Evaluation</a></h3>
+            <p class="body-text">Evaluating LLM serving with key metrics. <a href="https://medium.com/squeezebits-team-blog/vllm-vs-tensorrt-llm-1-an-overall-evaluation-88f281bf01c7" target="_blank" rel="noreferrer">Medium</a></p>
           </article>
-        </div>
-      </section>
+        </section>
 
-      <section class="section" id="education">
-        <div class="section-head">
-          <span class="section-label">Background</span>
+        <section class="section" id="education">
           <h2>Education</h2>
-        </div>
-        <div class="grid">
-          <article class="card">
+          <article>
             <h3>Georgia Institute of Technology</h3>
             <p class="meta">08/2026 - Present</p>
             <p class="body-text">Ph.D. in Machine Learning · School of Computer Science (SCS)</p>
           </article>
 
-          <article class="card">
+          <article>
             <h3>POSTECH</h3>
             <p class="meta">03/2020 - 08/2026</p>
             <p class="body-text">B.S. in Convergence IT Engineering and Computer Science and Engineering</p>
           </article>
 
-          <article class="card">
+          <article>
             <h3>Korea Science Academy of KAIST</h3>
             <p class="meta">03/2017 - 02/2020</p>
           </article>
-        </div>
-      </section>
+        </section>
 
-      <section class="section" id="news">
-        <div class="section-head">
-          <span class="section-label">Updates</span>
+        <section class="section" id="news">
           <h2>News</h2>
-        </div>
-        <div class="panel">
           <ul class="news-list">
             <li class="news-item">
               <div class="news-date">12/2026</div>
@@ -659,9 +593,9 @@
             </summary>
             <ul class="news-list"></ul>
           </details>
-        </div>
-      </section>
-    </main>
+        </section>
+      </main>
+    </div>
     <script>
       const newsList = document.querySelector("#news .news-list");
       const olderNews = Array.from(newsList.children).slice(10);
