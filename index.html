@@ -244,7 +244,7 @@
         color: var(--muted);
       }
 
-      .news-text strong {
+      .spotlight {
         color: #d24f62;
         font-weight: 650;
       }
@@ -277,8 +277,29 @@
         gap: 18px;
       }
 
-      #papers .card:first-child:nth-last-child(odd) {
-        grid-column: 1 / -1;
+      #papers .grid {
+        grid-auto-rows: 1fr;
+      }
+
+      #papers .card {
+        display: flex;
+        flex-direction: column;
+      }
+
+      #papers .links {
+        margin-top: auto;
+        padding-top: 16px;
+      }
+
+      .contribution-note {
+        margin: 8px 0 0;
+        font-size: 0.85rem;
+        color: var(--muted);
+      }
+
+      .meta sup {
+        line-height: 0;
+        font-weight: 600;
       }
 
       .card {
@@ -310,6 +331,13 @@
       .me {
         color: var(--text);
         font-weight: 650;
+      }
+
+      mark.me {
+        padding: 0.08em 0.25em;
+        border-radius: 4px;
+        background: #e0efff;
+        white-space: nowrap;
       }
 
       .links {
@@ -423,11 +451,12 @@
         <div class="section-head">
           <span class="section-label">Research</span>
           <h2>Papers</h2>
+          <p class="contribution-note">* indicates equal contribution.</p>
         </div>
         <div class="grid">
           <article class="card">
             <h3>TriAD: A Tri-Mode Autoregressive-Diffusion Language Model</h3>
-            <p class="meta">Yong Liu, <span class="me">Yeonjoon Jung</span>, Xiaoyou Wu, Yuxuan Lou, Scott Hoang, Ajay Jaiswal, Faith Ilhan, Han-byul Kim, Lauren Hannah, Richa Dixit, Minsik Cho, Cho-Jui Hsieh, Yingyan Celine Lin</p>
+            <p class="meta">Yong Liu<sup title="Equal contribution">*</sup>, <mark class="me">Yeonjoon Jung<sup title="Equal contribution">*</sup></mark>, Xiaoyou Wu, Yuxuan Lou, Scott Hoang, Ajay Jaiswal, Faith Ilhan, Han-byul Kim, Lauren Hannah, Richa Dixit, Minsik Cho, Cho-Jui Hsieh, Yingyan Celine Lin</p>
             <p class="meta">arXiv preprint · 2026</p>
             <div class="links">
               <a href="https://arxiv.org/abs/2612.29567" target="_blank" rel="noreferrer">arXiv</a>
@@ -437,7 +466,7 @@
           <article class="card">
             <h3>GraLoRA: Granular Low-Rank Adaptation for Parameter-Efficient Fine-Tuning</h3>
             <p class="meta"><span class="me">Yeonjoon Jung</span>, Daehyun Ahn, Hyungjun Kim, Taesu Kim, Eunhyeok Park</p>
-            <p class="meta">Neural Information Processing Systems (NeurIPS) 2025 · Spotlight</p>
+            <p class="meta">Neural Information Processing Systems (NeurIPS) 2025 · <strong class="spotlight">Spotlight</strong></p>
             <div class="links">
               <a href="https://arxiv.org/abs/2505.20355" target="_blank" rel="noreferrer">ArXiv</a>
               <a href="https://github.com/SqueezeBits/GraLoRA" target="_blank" rel="noreferrer">GitHub</a>
@@ -595,7 +624,7 @@
             </li>
             <li class="news-item">
               <div class="news-date">09/2025</div>
-              <div class="news-text"><a href="https://arxiv.org/abs/2505.20355" target="_blank" rel="noreferrer">GraLoRA</a> was accepted by NeurIPS 2025 as a <strong>Spotlight</strong>.</div>
+              <div class="news-text"><a href="https://arxiv.org/abs/2505.20355" target="_blank" rel="noreferrer">GraLoRA</a> was accepted by NeurIPS 2025 as a <strong class="spotlight">Spotlight</strong>.</div>
             </li>
             <li class="news-item">
               <div class="news-date">06/2025</div>
