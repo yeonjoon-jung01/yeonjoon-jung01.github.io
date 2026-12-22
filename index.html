@@ -28,6 +28,7 @@
 
       html {
         scroll-behavior: smooth;
+        scroll-padding-top: 4rem;
       }
 
       body {
@@ -248,10 +249,36 @@
         font-weight: 650;
       }
 
+      .news-archive {
+        margin-top: 16px;
+        border-top: 1px solid var(--line);
+      }
+
+      .news-archive summary {
+        padding-top: 16px;
+        text-align: center;
+        color: var(--accent);
+        font-weight: 600;
+        cursor: pointer;
+      }
+
+      .news-archive[open] summary {
+        margin-bottom: 16px;
+      }
+
+      .news-archive[open] .show-all,
+      .news-archive:not([open]) .show-less {
+        display: none;
+      }
+
       .grid {
         display: grid;
         grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 18px;
+      }
+
+      #papers .card:first-child:nth-last-child(odd) {
+        grid-column: 1 / -1;
       }
 
       .card {
@@ -313,6 +340,10 @@
       }
 
       @media (max-width: 720px) {
+        html {
+          scroll-padding-top: 7rem;
+        }
+
         .topbar-inner {
           align-items: flex-start;
           flex-direction: column;
@@ -352,10 +383,10 @@
         <a class="brand" href="#top">Yeonjoon Jung</a>
         <nav class="nav">
           <a href="#about">About</a>
-          <a href="#news">News</a>
           <a href="#papers">Papers</a>
           <a href="#blogs">Blogs</a>
           <a href="#education">Education</a>
+          <a href="#news">News</a>
         </nav>
       </div>
     </header>
@@ -388,79 +419,21 @@
         </div>
       </section>
 
-      <section class="section" id="news">
-        <div class="section-head">
-          <span class="section-label">Updates</span>
-          <h2>News</h2>
-        </div>
-        <div class="panel">
-          <ul class="news-list">
-            <li class="news-item">
-              <div class="news-date">12/2026</div>
-              <div class="news-text">Our new paper <a href="https://arxiv.org/abs/2612.29567" target="_blank" rel="noreferrer">TriAD: A Tri-Mode Autoregressive-Diffusion Language Model</a> is now on arXiv.</div>
-            </li>
-            <li class="news-item">
-              <div class="news-date">08/2026</div>
-              <div class="news-text">Started my PhD in Machine Learning at Georgia Tech.</div>
-            </li>
-            <li class="news-item">
-              <div class="news-date">03/2026</div>
-              <div class="news-text">Released a <a href="https://blog.squeezebits.com/reliable-synthetic-data-physical-ai-production" target="_blank" rel="noreferrer">blog post</a> on scalable synthetic data generation for Physical AI.</div>
-            </li>
-            <li class="news-item">
-              <div class="news-date">02/2026</div>
-              <div class="news-text">Released a <a href="https://blog.squeezebits.com/reliable-synthetic-data-physical-ai" target="_blank" rel="noreferrer">blog post</a> on building reliable synthetic data pipelines for Physical AI.</div>
-            </li>
-            <li class="news-item">
-              <div class="news-date">11/2025</div>
-              <div class="news-text">GraLoRA is now available in the <a href="https://huggingface.co/docs/peft/package_reference/gralora" target="_blank" rel="noreferrer">HuggingFace PEFT Library</a>.</div>
-            </li>
-            <li class="news-item">
-              <div class="news-date">10/2025</div>
-              <div class="news-text">Released a <a href="https://blog.squeezebits.com/77516" target="_blank" rel="noreferrer">blog post</a> on an efficient pipeline for diffusion model inference.</div>
-            </li>
-            <li class="news-item">
-              <div class="news-date">09/2025</div>
-              <div class="news-text">Our <a href="https://arxiv.org/abs/2505.20355" target="_blank" rel="noreferrer">paper</a> was accepted by NeurIPS 2025 as a <strong>Spotlight</strong>.</div>
-            </li>
-            <li class="news-item">
-              <div class="news-date">06/2025</div>
-              <div class="news-text">Released a <a href="https://blog.squeezebits.com/gralora-boosting-fine-tuning-accuracy" target="_blank" rel="noreferrer">blog post</a> explaining GraLoRA, a novel LoRA fine-tuning method.</div>
-            </li>
-            <li class="news-item">
-              <div class="news-date">01/2025</div>
-              <div class="news-text">Released a <a href="https://blog.squeezebits.com/vllm-vs-tensorrtllm-13-visionlanguage-models-40761" target="_blank" rel="noreferrer">blog post</a> on Vision Language Model serving.</div>
-            </li>
-            <li class="news-item">
-              <div class="news-date">12/2024</div>
-              <div class="news-text">Released <a href="https://blog.squeezebits.com/vllm-vs-tensorrtllm-12-automatic-prefix-caching-38189" target="_blank" rel="noreferrer">a post on prefix caching</a> and <a href="https://blog.squeezebits.com/vllm-vs-tensorrtllm-11-speculative-decoding-37301" target="_blank" rel="noreferrer">another on speculative decoding</a>.</div>
-            </li>
-            <li class="news-item">
-              <div class="news-date">10/2024</div>
-              <div class="news-text">Released posts on <a href="https://blog.squeezebits.com/vllm-vs-tensorrtllm-2-towards-optimal-batching-for-llm-serving-31349" target="_blank" rel="noreferrer">optimal batching</a> and an <a href="https://blog.squeezebits.com/vllm-vs-tensorrtllm-1-an-overall-evaluation-30703" target="_blank" rel="noreferrer">overall LLM serving evaluation</a>.</div>
-            </li>
-            <li class="news-item">
-              <div class="news-date">11/2023</div>
-              <div class="news-text">Our <a href="https://arxiv.org/abs/2312.05611" target="_blank" rel="noreferrer">paper</a> was accepted to the LoG 2023 extended abstract track.</div>
-            </li>
-            <li class="news-item">
-              <div class="news-date">08/2023</div>
-              <div class="news-text">Joined <a href="https://squeezebits.com" target="_blank" rel="noreferrer">SqueezeBits</a> as an ML Researcher/Engineer.</div>
-            </li>
-            <li class="news-item">
-              <div class="news-date">03/2023</div>
-              <div class="news-text">Joined <a href="https://sites.google.com/view/sungsooahn0215/home" target="_blank" rel="noreferrer">Prof. Ahn's research group</a> as an undergraduate researcher.</div>
-            </li>
-          </ul>
-        </div>
-      </section>
-
       <section class="section" id="papers">
         <div class="section-head">
           <span class="section-label">Research</span>
           <h2>Papers</h2>
         </div>
         <div class="grid">
+          <article class="card">
+            <h3>TriAD: A Tri-Mode Autoregressive-Diffusion Language Model</h3>
+            <p class="meta">Yong Liu, <span class="me">Yeonjoon Jung</span>, Xiaoyou Wu, Yuxuan Lou, Scott Hoang, Ajay Jaiswal, Faith Ilhan, Han-byul Kim, Lauren Hannah, Richa Dixit, Minsik Cho, Cho-Jui Hsieh, Yingyan Celine Lin</p>
+            <p class="meta">arXiv preprint · 2026</p>
+            <div class="links">
+              <a href="https://arxiv.org/abs/2612.29567" target="_blank" rel="noreferrer">arXiv</a>
+            </div>
+          </article>
+
           <article class="card">
             <h3>GraLoRA: Granular Low-Rank Adaptation for Parameter-Efficient Fine-Tuning</h3>
             <p class="meta"><span class="me">Yeonjoon Jung</span>, Daehyun Ahn, Hyungjun Kim, Taesu Kim, Eunhyeok Park</p>
@@ -588,6 +561,89 @@
           </article>
         </div>
       </section>
+
+      <section class="section" id="news">
+        <div class="section-head">
+          <span class="section-label">Updates</span>
+          <h2>News</h2>
+        </div>
+        <div class="panel">
+          <ul class="news-list">
+            <li class="news-item">
+              <div class="news-date">12/2026</div>
+              <div class="news-text">Our new paper <a href="https://arxiv.org/abs/2612.29567" target="_blank" rel="noreferrer">TriAD: A Tri-Mode Autoregressive-Diffusion Language Model</a> is now on arXiv.</div>
+            </li>
+            <li class="news-item">
+              <div class="news-date">08/2026</div>
+              <div class="news-text">Started my PhD in Machine Learning at Georgia Tech.</div>
+            </li>
+            <li class="news-item">
+              <div class="news-date">03/2026</div>
+              <div class="news-text">Released a <a href="https://blog.squeezebits.com/reliable-synthetic-data-physical-ai-production" target="_blank" rel="noreferrer">blog post</a> on scalable synthetic data generation for Physical AI.</div>
+            </li>
+            <li class="news-item">
+              <div class="news-date">02/2026</div>
+              <div class="news-text">Released a <a href="https://blog.squeezebits.com/reliable-synthetic-data-physical-ai" target="_blank" rel="noreferrer">blog post</a> on building reliable synthetic data pipelines for Physical AI.</div>
+            </li>
+            <li class="news-item">
+              <div class="news-date">11/2025</div>
+              <div class="news-text">GraLoRA is now available in the <a href="https://huggingface.co/docs/peft/package_reference/gralora" target="_blank" rel="noreferrer">HuggingFace PEFT Library</a>.</div>
+            </li>
+            <li class="news-item">
+              <div class="news-date">10/2025</div>
+              <div class="news-text">Released a <a href="https://blog.squeezebits.com/77516" target="_blank" rel="noreferrer">blog post</a> on an efficient pipeline for diffusion model inference.</div>
+            </li>
+            <li class="news-item">
+              <div class="news-date">09/2025</div>
+              <div class="news-text">Our <a href="https://arxiv.org/abs/2505.20355" target="_blank" rel="noreferrer">paper</a> was accepted by NeurIPS 2025 as a <strong>Spotlight</strong>.</div>
+            </li>
+            <li class="news-item">
+              <div class="news-date">06/2025</div>
+              <div class="news-text">Released a <a href="https://blog.squeezebits.com/gralora-boosting-fine-tuning-accuracy" target="_blank" rel="noreferrer">blog post</a> explaining GraLoRA, a novel LoRA fine-tuning method.</div>
+            </li>
+            <li class="news-item">
+              <div class="news-date">01/2025</div>
+              <div class="news-text">Released a <a href="https://blog.squeezebits.com/vllm-vs-tensorrtllm-13-visionlanguage-models-40761" target="_blank" rel="noreferrer">blog post</a> on Vision Language Model serving.</div>
+            </li>
+            <li class="news-item">
+              <div class="news-date">12/2024</div>
+              <div class="news-text">Released <a href="https://blog.squeezebits.com/vllm-vs-tensorrtllm-12-automatic-prefix-caching-38189" target="_blank" rel="noreferrer">a post on prefix caching</a> and <a href="https://blog.squeezebits.com/vllm-vs-tensorrtllm-11-speculative-decoding-37301" target="_blank" rel="noreferrer">another on speculative decoding</a>.</div>
+            </li>
+            <li class="news-item">
+              <div class="news-date">10/2024</div>
+              <div class="news-text">Released posts on <a href="https://blog.squeezebits.com/vllm-vs-tensorrtllm-2-towards-optimal-batching-for-llm-serving-31349" target="_blank" rel="noreferrer">optimal batching</a> and an <a href="https://blog.squeezebits.com/vllm-vs-tensorrtllm-1-an-overall-evaluation-30703" target="_blank" rel="noreferrer">overall LLM serving evaluation</a>.</div>
+            </li>
+            <li class="news-item">
+              <div class="news-date">11/2023</div>
+              <div class="news-text">Our <a href="https://arxiv.org/abs/2312.05611" target="_blank" rel="noreferrer">paper</a> was accepted to the LoG 2023 extended abstract track.</div>
+            </li>
+            <li class="news-item">
+              <div class="news-date">08/2023</div>
+              <div class="news-text">Joined <a href="https://squeezebits.com" target="_blank" rel="noreferrer">SqueezeBits</a> as an ML Researcher/Engineer.</div>
+            </li>
+            <li class="news-item">
+              <div class="news-date">03/2023</div>
+              <div class="news-text">Joined <a href="https://sites.google.com/view/sungsooahn0215/home" target="_blank" rel="noreferrer">Prof. Ahn's research group</a> as an undergraduate researcher.</div>
+            </li>
+          </ul>
+          <details class="news-archive" hidden>
+            <summary>
+              <span class="show-all">Show all news</span>
+              <span class="show-less">Show less</span>
+            </summary>
+            <ul class="news-list"></ul>
+          </details>
+        </div>
+      </section>
     </main>
+    <script>
+      const newsList = document.querySelector("#news .news-list");
+      const olderNews = Array.from(newsList.children).slice(10);
+      if (olderNews.length) {
+        const archive = document.querySelector(".news-archive");
+        archive.querySelector(".news-list").append(...olderNews);
+        archive.hidden = false;
+      }
+    </script>
   </body>
 </html>
