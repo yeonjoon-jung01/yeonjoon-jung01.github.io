@@ -1,7 +1,7 @@
 # Design
 
 ## Source of truth
-Active · 2026-12-22 · Personal academic homepage. The public [layout reference](https://songminhak.github.io/) guides proportions and reading order. The profile content, CSS palette, and system typeface come from [index.html](index.html) and the portrait from [profile.jpeg](profile.jpeg).
+Active · 2026-12-30 · Personal academic homepage. The public [layout reference](https://songminhak.github.io/) guides proportions and reading order. The profile content, CSS palette, and system typeface come from [index.html](index.html) and the portrait from [profile.jpeg](profile.jpeg).
 
 ## Brand
 Keep the profile personal, quiet, and precise. Lead with the researcher, affiliations, and work. Avoid promotional banners and decorative cards.
@@ -19,10 +19,10 @@ Keep a single page. Put the portrait and contact details in a left column. Order
 Use one entry per row, clear heading levels, fine rules between sections, and whitespace between entries. Let titles link directly to the work.
 
 ## Visual language
-Reuse the system font stack, near-black text, muted gray metadata, light background, and blue links. Reserve light blue for the author highlight and red for Spotlight. Use a narrow blue top rule and a small, gently rounded portrait with a subtle shadow.
+Use the system font stack, near-black text, muted gray metadata, a solid off-white background, and navy links and top rule. Reserve pale blue-gray for the author highlight and burgundy for Spotlight. Italicize conference names and blog summaries, but not links. Keep the portrait gently rounded with a subtle shadow.
 
 ## Components
-The profile contains a name, role, institution, contact links, and section shortcuts. Papers use a numbered list with linked titles, full authors, venue, and resources. Keep the equal-contribution note beside the list and the stars on the appropriate authors. Keep dates aligned in Education and News.
+The profile contains a name, role, institution, contact links with equal-sized icons, and section shortcuts. Papers use a numbered list with linked titles, full authors, venue, and bracketed resource links on their own line. Keep the equal-contribution note beside the list and the stars on the appropriate authors. Align publication years to the right of blog titles. Keep dates aligned in Education and News.
 
 ## Accessibility
 Aim for WCAG AA. Preserve logical heading order, descriptive links, keyboard focus, portrait alt text, and native disclosure controls. Respect reduced motion. Keep the award label readable without color.
@@ -34,7 +34,7 @@ Use a centered desktop grid with a 260px profile and an approximately 800px read
 Show the newest ten news items, then offer Show all news and Show less. With JavaScript disabled all items remain readable. Omit the disclosure when there are no older items. Give links a visible hover and focus state.
 
 ## Content voice
-Use first-person English, consistent degree abbreviations, exact paper titles, and the spelling arXiv. Keep dates in the existing month/year format.
+Use first-person English, consistent degree abbreviations, exact paper titles, and the spelling arXiv. Show years in Blogs and month/year dates in Education and News.
 
 ## Implementation constraints
 Keep the static GitHub Pages site dependency-free. Own design tokens in the inline stylesheet. Review desktop and phone screenshots and verify links, author annotations, keyboard controls, and horizontal fit at 320px.

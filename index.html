@@ -10,13 +10,13 @@
     />
     <style>
       :root {
-        --bg: #f5f5f7;
+        --bg: #fcfcfd;
         --text: #1d1d1f;
         --muted: #6e6e73;
         --line: rgba(15, 23, 42, 0.12);
-        --accent: #0066cc;
-        --highlight: #e0efff;
-        --spotlight: #d24f62;
+        --accent: #245184;
+        --highlight: #e5ebf2;
+        --spotlight: #a63346;
       }
 
       * {
@@ -38,7 +38,7 @@
         border-top: 4px solid var(--accent);
         font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
         color: var(--text);
-        background: linear-gradient(#fbfbfd, var(--bg));
+        background: var(--bg);
         font-size: 1.0625rem;
         line-height: 1.6;
       }
@@ -87,7 +87,7 @@
 
       .portrait {
         display: block;
-        width: 150px;
+        width: 165px;
         height: auto;
         aspect-ratio: 9 / 10;
         margin: 0 auto 18px;
@@ -101,7 +101,7 @@
         font-size: 1.875rem;
         letter-spacing: -0.04em;
         line-height: 1.2;
-        margin-bottom: 10px;
+        margin-bottom: 6px;
       }
 
       h1 a {
@@ -242,18 +242,24 @@
       }
 
       .venue {
-        display: flex;
-        flex-wrap: wrap;
-        align-items: baseline;
-        gap: 0 16px;
         color: var(--muted);
       }
 
       .links {
-        display: inline-flex;
-        gap: 12px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 4px 12px;
+        margin-top: 4px;
         font-size: 0.9375rem;
         font-weight: 500;
+      }
+
+      .links a::before {
+        content: "[";
+      }
+
+      .links a::after {
+        content: "]";
       }
 
       #blogs article + article, #education article + article {
@@ -265,22 +271,27 @@
         color: var(--muted);
       }
 
-      .body-text a {
-        margin-left: 0.5em;
+      #blogs .body-text {
+        font-style: italic;
       }
 
-      #education article {
+      .body-text a {
+        margin-left: 0.5em;
+        font-style: normal;
+      }
+
+      #blogs article, #education article {
         display: grid;
         grid-template-columns: 1fr auto;
         align-items: baseline;
         column-gap: 16px;
       }
 
-      #education .body-text {
+      #blogs .body-text, #education .body-text {
         grid-column: 1 / -1;
       }
 
-      #education .meta, .news-date {
+      #blogs time, #education .meta, .news-date {
         color: var(--muted);
         font-size: 0.9375rem;
         font-variant-numeric: tabular-nums;
@@ -371,11 +382,6 @@
         .papers li {
           padding-left: 2px;
         }
-
-        .venue {
-          flex-direction: column;
-          gap: 4px;
-        }
       }
     </style>
   </head>
@@ -389,7 +395,7 @@
         <div class="contacts">
           <a class="email" href="mailto:yeonjoon.jung@gatech.edu">yeonjoon.jung@gatech.edu</a>
           <a href="https://www.linkedin.com/in/yeonjoon-jung/" target="_blank" rel="noreferrer">
-            <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="currentColor">
+            <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
               <rect width="24" height="24" rx="3" />
               <circle cx="5.75" cy="6.1" r="1.9" fill="white" />
               <path fill="white" d="M4 9h3.5v11H4zm6 0h3.3v1.5c.6-1 1.7-1.8 3.5-1.8 3.3 0 4.2 2 4.2 5V20h-3.5v-5.6c0-1.6-.3-2.7-1.9-2.7-1.8 0-2.1 1.4-2.1 2.8V20H10z" />
@@ -397,7 +403,7 @@
             LinkedIn
           </a>
           <a href="https://scholar.google.com/citations?user=Q5sJhGEAAAAJ&amp;hl=en" target="_blank" rel="noreferrer">
-            <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+            <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
               <path d="M12 3 0 9l12 6 10-5v7h2V9L12 3Zm-7 10v4.5c3.5 4 10.5 4 14 0V13l-7 3.5L5 13Z" />
             </svg>
             Google Scholar
@@ -443,7 +449,7 @@
                 <h3><a href="https://arxiv.org/abs/2505.20355" target="_blank" rel="noreferrer">GraLoRA: Granular Low-Rank Adaptation for Parameter-Efficient Fine-Tuning</a></h3>
                 <p class="meta"><mark class="me">Yeonjoon Jung</mark>, Daehyun Ahn, Hyungjun Kim, Taesu Kim, Eunhyeok Park</p>
                 <div class="venue">
-                  <p class="meta">Neural Information Processing Systems (NeurIPS) 2025 · <strong class="spotlight">Spotlight</strong></p>
+                  <p class="meta"><i>Neural Information Processing Systems (NeurIPS)</i> 2025 · <strong class="spotlight">Spotlight</strong></p>
                   <div class="links">
                     <a href="https://arxiv.org/abs/2505.20355" target="_blank" rel="noreferrer">arXiv</a>
                     <a href="https://github.com/SqueezeBits/GraLoRA" target="_blank" rel="noreferrer">GitHub</a>
@@ -458,7 +464,7 @@
                 <h3><a href="https://arxiv.org/abs/2312.05611" target="_blank" rel="noreferrer">Triplet edge attention for algorithmic reasoning</a></h3>
                 <p class="meta"><mark class="me">Yeonjoon Jung</mark>, Sungsoo Ahn</p>
                 <div class="venue">
-                  <p class="meta">Learning on Graph Conference (LoG), 2023 · Extended abstract</p>
+                  <p class="meta"><i>Learning on Graph Conference (LoG)</i>, 2023 · Extended abstract</p>
                   <div class="links">
                     <a href="https://arxiv.org/abs/2312.05611" target="_blank" rel="noreferrer">arXiv</a>
                   </div>
@@ -472,46 +478,55 @@
           <h2>Blogs</h2>
           <article>
             <h3><a href="https://blog.squeezebits.com/reliable-synthetic-data-physical-ai-production" target="_blank" rel="noreferrer">Reliable &amp; Scalable Synthetic Data for Physical AI (Part 2)</a></h3>
+            <time datetime="2026">2026</time>
             <p class="body-text">On scaling synthetic data generation for Physical AI.</p>
           </article>
 
           <article>
             <h3><a href="https://blog.squeezebits.com/reliable-synthetic-data-physical-ai" target="_blank" rel="noreferrer">Reliable &amp; Scalable Synthetic Data for Physical AI (Part 1)</a></h3>
+            <time datetime="2026">2026</time>
             <p class="body-text">On building reliable synthetic data pipelines for Physical AI.</p>
           </article>
 
           <article>
             <h3><a href="https://blog.squeezebits.com/77516" target="_blank" rel="noreferrer">Winning both speed and quality: How Yetter deals with diffusion models</a></h3>
+            <time datetime="2025">2025</time>
             <p class="body-text">Introducing an efficient pipeline for diffusion model inference.</p>
           </article>
 
           <article>
             <h3><a href="https://blog.squeezebits.com/gralora-boosting-fine-tuning-accuracy" target="_blank" rel="noreferrer">GraLoRA: Boosting Fine-Tuning Accuracy Without Extra Cost</a></h3>
+            <time datetime="2025">2025</time>
             <p class="body-text">Introducing GraLoRA, a novel LoRA fine-tuning method.</p>
           </article>
 
           <article>
             <h3><a href="https://blog.squeezebits.com/vllm-vs-tensorrtllm-13-visionlanguage-models-40761" target="_blank" rel="noreferrer">[vLLM vs TensorRT-LLM] #13. Vision Language Models</a></h3>
+            <time datetime="2025">2025</time>
             <p class="body-text">Exploring Vision Language Model serving.</p>
           </article>
 
           <article>
             <h3><a href="https://blog.squeezebits.com/vllm-vs-tensorrtllm-12-automatic-prefix-caching-38189" target="_blank" rel="noreferrer">[vLLM vs TensorRT-LLM] #12. Automatic Prefix Caching</a></h3>
+            <time datetime="2024">2024</time>
             <p class="body-text">The effectiveness of prefix caching in LLM serving.</p>
           </article>
 
           <article>
             <h3><a href="https://blog.squeezebits.com/vllm-vs-tensorrtllm-11-speculative-decoding-37301" target="_blank" rel="noreferrer">[vLLM vs TensorRT-LLM] #11. Speculative Decoding</a></h3>
+            <time datetime="2024">2024</time>
             <p class="body-text">Understanding speculative decoding in LLM serving.</p>
           </article>
 
           <article>
             <h3><a href="https://blog.squeezebits.com/vllm-vs-tensorrtllm-2-towards-optimal-batching-for-llm-serving-31349" target="_blank" rel="noreferrer">[vLLM vs TensorRT-LLM] #2. Towards Optimal Batching for LLM Serving</a></h3>
+            <time datetime="2024">2024</time>
             <p class="body-text">Analyzing batching in LLM serving. <a href="https://medium.com/squeezebits-team-blog/vllm-vs-tensorrt-llm-2-towards-optimal-batching-for-llm-serving-490b1735c140" target="_blank" rel="noreferrer">Medium</a></p>
           </article>
 
           <article>
             <h3><a href="https://blog.squeezebits.com/vllm-vs-tensorrtllm-1-an-overall-evaluation-30703" target="_blank" rel="noreferrer">[vLLM vs TensorRT-LLM] #1. An Overall Evaluation</a></h3>
+            <time datetime="2024">2024</time>
             <p class="body-text">Evaluating LLM serving with key metrics. <a href="https://medium.com/squeezebits-team-blog/vllm-vs-tensorrt-llm-1-an-overall-evaluation-88f281bf01c7" target="_blank" rel="noreferrer">Medium</a></p>
           </article>
         </section>
